@@ -26,7 +26,7 @@ function station(root,cfg,api){
  function render(full){
   const st=cfg.steps[step],ok=!done&&st.check(s);
   if(full||!root.querySelector('#lab-view')){
-   root.innerHTML=`<p class="muted">${cfg.standard} · ${esc(cfg.kicker)}</p><h1>${esc(cfg.title)}</h1><p class="muted">${esc(cfg.blurb)}</p>
+   root.innerHTML=`<p class="muted">${cfg.standard} · ${esc(cfg.kicker)} · <a href="#/learn/${cfg.standard}">Read the lesson</a></p><h1>${esc(cfg.title)}</h1><p class="muted">${esc(cfg.blurb)}</p>
    <div class="card lab-stage" id="lab-view"></div><div id="lab-ctrl"></div><div class="card" id="lab-step"></div>`;}
   root.querySelector('#lab-view').innerHTML=cfg.view(s);
   if(full||cfg.rebuildControls){root.querySelector('#lab-ctrl').innerHTML=cfg.controls(s);cfg.bind(root,s,set);}
